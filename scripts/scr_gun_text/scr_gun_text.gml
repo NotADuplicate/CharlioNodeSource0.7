@@ -9,7 +9,7 @@ function scr_gun_text(gun){
 			return("Can fire as fast as you can click but you have a limited clip that is displayed above your character")
 		break;
 		case obj_melee:
-			return("Short range, high damage. Ol' reliable")
+			return("Short range, high damage. Good if you can move fast")
 		break;
 		case obj_bullet:
 			return("Very low damage but hitting enemies regenerates ammo")

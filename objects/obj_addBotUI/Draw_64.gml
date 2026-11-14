@@ -2,7 +2,11 @@
 // You can write your code in this editor
 if((global.connected || global.testMode) && !global.loadoutView) {
 	if(!hovering) {
-		draw_set_alpha(0.3)
+		if(global.testMode) {
+			draw_set_alpha(0.7)
+		} else {
+			draw_set_alpha(0.3)
+		}
 	} else {
 		draw_set_alpha(1)
 	}

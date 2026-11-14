@@ -2,6 +2,10 @@
 if(global.shop) {
 	relativeX = xp + camera_get_view_x(view_camera[0]);
 	relativeY = yp + camera_get_view_y(view_camera[0]);
+	if(point_in_rectangle(mouse_x,mouse_y,relativeX+900,relativeY+3,relativeX+947,relativeY+55)) {
+		global.shop = false;
+		return;
+	}
 	cancelY = relativeY+360;
 	confirmX = relativeX+765
 	if(mouse_y > relativeY && mouse_y < relativeY+90 && mouse_x > relativeX && mouse_x < relativeX + 950) {

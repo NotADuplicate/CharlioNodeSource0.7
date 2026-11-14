@@ -76,6 +76,13 @@ else {
 	draw_rectangle_color(0,0,950,60,rectColor,rectColor,rectColor,rectColor,false);
 }
 
+var closeColor = make_color_rgb(75,31,31);
+draw_rectangle_color(900,3,947,55,closeColor,closeColor,closeColor,closeColor,false);
+draw_set_halign(fa_center);
+draw_set_color(c_red);
+draw_text_transformed(923.5,10,"X",2.5,2.5,0);
+draw_set_color(c_white);
+
 if(wipe) {
 	draw_rectangle_color(0,60,950,700,rectColor,rectColor,rectColor,rectColor,false);
 }

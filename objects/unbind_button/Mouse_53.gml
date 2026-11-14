@@ -10,7 +10,7 @@ if(global.options && global.optionState == "Controls") {
 		global.Qkey = ord("Q");
 		global.spacebutton = "Space";
 		global.Qbutton = "Q";
-		global.rightbutton = "RC";
+		global.rightbutton = "RMB";
 		global.mapbutton = "M";
 		global.mapKey = ord("M")
 		global.backbutton = "B";

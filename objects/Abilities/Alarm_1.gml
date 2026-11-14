@@ -14,7 +14,7 @@ repeat(array_length(baseUnlocks)) {
 	baseUnlocks[i].unlocked = true;
 	i++;
 }
-var baseGuns = [melee, chargeGun, popGun, shotgun]
+var baseGuns = [pistol, melee, shotgun, chargeGun]
 i = 0;
 repeat(array_length(baseGuns)) {
 	baseGuns[i].unlocked = true;

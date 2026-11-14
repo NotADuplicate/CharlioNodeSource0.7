@@ -32,7 +32,7 @@ instance_create_depth(700,220,depth-1,obj_instantConfirm);
 
 instance_create(475,625,options_disconnect);
 
-scr_makeBind(475,205,"RC","rightkey","rightbutton","First Ability");
+scr_makeBind(475,205,"RMB","rightkey","rightbutton","First Ability");
 scr_makeBind(475,261,"Q","Qkey","Qbutton","Second Ability");
 scr_makeBind(475,317,"space","spacekey","spacebutton","Third Ability");
 scr_makeBind(475,373,"R","Rkey","Rbutton","Fourth Ability");

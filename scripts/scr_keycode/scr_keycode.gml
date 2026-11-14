@@ -6,7 +6,7 @@ function scr_keycode(){
 // vk_constants
 //Left
 if argument0 == 700
-	return("RC");
+	return("RMB");
 if argument0 = (vk_left)
 {
     return "Left";

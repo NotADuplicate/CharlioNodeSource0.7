@@ -63,6 +63,7 @@ if(stage == 4) {
 			alarm[6] = 450;
 			global.levelSpent = 0;
 			stage = 5;
+			global.coolReduc *= 5;
 			surface = false; 
 			button = "right click"
 			//Find what you selected
@@ -85,6 +86,7 @@ if(stage == 5) {
 		textScale = 1;
 		alarm[6] = 600;
 		stage = 6;
+		global.coolReduc /= 5;
 		
 		select_Q.visible = true;
 		select_space.visible = true;
@@ -120,7 +122,7 @@ if(stage == 6) {
 		surface = true;
 		textY = 400
 		textX = 300
-		tutText = "Fill up your ability slots. Each ability costs a level.\nLevels are displayed in the top left"
+		tutText = "Fill up your ability slots. Each ability costs a level to equip.\nLevels are displayed in the top left"
 		arrowX = 35;
 		arrowY = 100;
 		if(global.leveled < 4) {

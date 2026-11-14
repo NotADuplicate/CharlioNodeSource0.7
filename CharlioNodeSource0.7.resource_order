@@ -859,6 +859,7 @@
     {"name":"snd_bullet","order":1,"path":"sounds/snd_bullet/snd_bullet.yy",},
     {"name":"snd_buy","order":6,"path":"sounds/snd_buy/snd_buy.yy",},
     {"name":"snd_catch","order":14,"path":"sounds/snd_catch/snd_catch.yy",},
+    {"name":"snd_checkbox_off","order":2,"path":"sounds/snd_checkbox_off/snd_checkbox_off.yy",},
     {"name":"snd_chomp","order":15,"path":"sounds/snd_chomp/snd_chomp.yy",},
     {"name":"snd_church_bell","order":16,"path":"sounds/snd_church_bell/snd_church_bell.yy",},
     {"name":"snd_crash","order":13,"path":"sounds/snd_crash/snd_crash.yy",},

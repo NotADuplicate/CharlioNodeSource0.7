@@ -1,14 +1,14 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function scr_load_options(){
-	ini_open("Ball1.sav")
+	ini_open("Ball.sav")
 	global.spacekey = ini_read_real("Save1","spacekey",vk_space);
 	global.Rkey = ini_read_real("Save1","Rkey",ord("R"));
 	global.Rbutton = ini_read_string("Save1","Rbutton","R");
 	global.Qkey = ini_read_real("Save1","Qkey",ord("Q"));
 	global.spacebutton = ini_read_string("Save1","spacebutton","Space");
 	global.Qbutton = ini_read_string("Save1","Qbutton","Q");
-	global.rightbutton = ini_read_string("Save1","rightbutton","RC");
+	global.rightbutton = ini_read_string("Save1","rightbutton","RMB");
 	global.rightkey = ini_read_string("Save1","rightkey",700);
 	global.mapbutton = ini_read_string("Save1","mapbutton","M");
 	global.mapKey = ini_read_real("Save1","mapKey",ord("M"));

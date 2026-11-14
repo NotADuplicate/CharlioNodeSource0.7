@@ -1007,6 +1007,7 @@
     {"id":{"name":"snd_buy","path":"sounds/snd_buy/snd_buy.yy",},},
     {"id":{"name":"snd_catch","path":"sounds/snd_catch/snd_catch.yy",},},
     {"id":{"name":"snd_charge","path":"sounds/snd_charge/snd_charge.yy",},},
+    {"id":{"name":"snd_checkbox_off","path":"sounds/snd_checkbox_off/snd_checkbox_off.yy",},},
     {"id":{"name":"snd_chomp","path":"sounds/snd_chomp/snd_chomp.yy",},},
     {"id":{"name":"snd_church_bell","path":"sounds/snd_church_bell/snd_church_bell.yy",},},
     {"id":{"name":"snd_countdown","path":"sounds/snd_countdown/snd_countdown.yy",},},

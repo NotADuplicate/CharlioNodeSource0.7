@@ -8,5 +8,5 @@ if(keyboard_lastkey != 700) { //if you arent setting it to right click do this
 }
 else { //setting it to RC
 	global.rightBinded = "right";
-	global.rightbutton = "RC";
+	global.rightbutton = "RMB";
 }
