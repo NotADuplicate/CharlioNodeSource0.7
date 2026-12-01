@@ -1,5 +1,4 @@
-global.attack = obj_grenade;
-global.atktext = "Grenade Launcher";
+global.attack = Abilities.grenade;
 global.statSource[4,0] = 3; //ammo;
 global.statSource[4,2] = 5; //mobility
 global.statSource[4,3] = 1; //ball pushing

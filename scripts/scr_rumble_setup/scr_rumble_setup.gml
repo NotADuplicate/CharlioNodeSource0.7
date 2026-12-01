@@ -88,7 +88,6 @@ function scr_rumble_setup(){
 		}
 		ins = instance_create(xposition,yposition,inst_atk);
 		ins.atk = Abilities.gun[gunIndex];
-		ins.spr = scr_gun_sprite(Abilities.gun[gunIndex])
 		array_push(pickedGuns, gunIndex)
 		xposition += 70;
 	}

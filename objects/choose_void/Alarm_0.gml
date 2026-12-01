@@ -1,5 +1,4 @@
-global.attack = obj_void;
-global.atktext = "Void Gun";
+global.attack = Abilities.voidGun;
 
 global.statSource[4,0] = 3; //ammo;
 global.statSource[4,2] = 0; //mobility

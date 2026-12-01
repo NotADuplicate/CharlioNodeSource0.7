@@ -12,9 +12,9 @@ function scr_ball_shoot() {
 			}
 		}
 	    buffer = ball_game.buffer;
-		var ob;
+		var ob = global.attack.bullet;
 		if(global.upgraded) {
-			switch(global.attack) {
+			switch(global.attack.bullet) {
 				case obj_shotgun:
 					ob = upgraded_shotgun;
 					break;
@@ -52,8 +52,6 @@ function scr_ball_shoot() {
 					ob = upgraded_ARbullet;
 					break;
 			}
-		} else {
-			ob = global.attack;
 		}
 		node_send(buffer,"eventName","Bullet","Num",ball_player.num,"X",xp,"Y",yp,"Dir",dir,"Obj", ob, "Upgraded", global.upgraded, "Primary", true)
 	}

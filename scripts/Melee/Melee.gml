@@ -2,10 +2,12 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function Melee() constructor {
 	sprite = spr_melee;
+	held_sprite = sprite;
 	damage = 110;
 	ammoCost = 1;
 	reload = 4; 
-	name = "Melee"
+	name = "Melee";
+	description = "Short range, high damage. Good if you can move fast";
 	bullet = obj_melee;
 	unlocked = true;
 	

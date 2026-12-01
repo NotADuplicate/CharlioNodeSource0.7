@@ -9,10 +9,8 @@ if(global.gameMode == "Comp"){
 		i++
 	}
 	ins1 = instance_find(inst_atk,0) 
-	ins1.spr = scr_gun_sprite(global.loadoutSet[global.selectedLoadout][8])
 	ins1.atk = global.loadoutSet[global.selectedLoadout][8]
 	ins2 = instance_find(inst_atk,1) 
-	ins2.spr = scr_gun_sprite(global.loadoutSet[global.selectedLoadout][9])
 	ins2.atk = global.loadoutSet[global.selectedLoadout][9]
 } 
 else if(global.gameMode == "Simple") {
@@ -58,8 +56,7 @@ else if(global.gameMode == "Simple") {
 			xPos = 1600 + (i mod 4)*70
 			yPos = 4740 + 70*floor(i/4)
 			ins = instance_create(xPos,yPos,inst_atk);
-			ins.atk = gun.bullet;
-			ins.spr = gun.sprite;
+			ins.atk = gun;
 			i++;
 		}
 		gunIndex++;
@@ -84,7 +81,6 @@ else {
 		yPos = 4740 + 70*floor(i/4)
 		ins = instance_create(xPos,yPos,inst_atk);
 		ins.atk = Abilities.gun[i];
-		ins.spr = scr_gun_sprite(Abilities.gun[i])
 		i++
 	}
 }
@@ -96,7 +92,7 @@ numResources = 0;
 numUtility = 0;
 
 repeat(array_length(Passives.list)) {
-	if(variable_instance_exists(Passives.list[i],"unlocked") && Passives.list[i].unlocked) { 
+	if(global.gameMode == "Casual" || (variable_instance_exists(Passives.list[i],"unlocked") && Passives.list[i].unlocked)) { 
 		show_debug_message("Passive is unlocked!")
 		if(Passives.list[i].type == "Mobility") { numMobility++; }
 		if(Passives.list[i].type == "Offense") { numOffense++; }
@@ -109,7 +105,7 @@ repeat(array_length(Passives.list)) {
 i = 0;
 passiveIndex = 0;
 while(i < numMobility){
-	if(Passives.list[passiveIndex].unlocked) { 
+	if(global.gameMode == "Casual" || Passives.list[passiveIndex].unlocked) { 
 		xPos = 1050 + 450/numMobility * (i+.5);
 		yPos = 4337;
 		ins = instance_create(xPos,yPos,inst_passive);
@@ -124,7 +120,7 @@ while(i < numMobility){
 }
 j = 0;
 while(j < numOffense){
-	if(Passives.list[passiveIndex].unlocked) { 
+	if(global.gameMode == "Casual" || Passives.list[passiveIndex].unlocked) { 
 		xPos = 1050 + 450/numOffense * (j+.5);
 		yPos = 4455;
 		ins = instance_create(xPos,yPos,inst_passive);
@@ -139,7 +135,7 @@ while(j < numOffense){
 }
 j = 0;
 while(j < numDefense){
-	if(Passives.list[passiveIndex].unlocked) { 
+	if(global.gameMode == "Casual" || Passives.list[passiveIndex].unlocked) { 
 		xPos = 1050 + 450/numDefense * (j+.5);
 		yPos = 4585;
 		ins = instance_create(xPos,yPos,inst_passive);
@@ -155,7 +151,7 @@ while(j < numDefense){
 j = 0;
 if(!instance_exists(obj_tutorial)) {
 	while(j < numResources){
-		if(Passives.list[passiveIndex].unlocked) { 
+		if(global.gameMode == "Casual" || Passives.list[passiveIndex].unlocked) { 
 			xPos = 1050 + 450/numResources * (j+.5);
 			yPos = 4715;
 			ins = instance_create(xPos,yPos,inst_passive);
@@ -170,7 +166,7 @@ if(!instance_exists(obj_tutorial)) {
 	}
 	j = 0;
 	while(j < numUtility){
-		if(Passives.list[passiveIndex].unlocked) { 
+		if(global.gameMode == "Casual" || Passives.list[passiveIndex].unlocked) { 
 			xPos = 1050 + 450/numUtility * (j+.5);
 			yPos = 4840
 			ins = instance_create(xPos,yPos,inst_passive);

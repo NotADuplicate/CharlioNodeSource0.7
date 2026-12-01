@@ -7,7 +7,7 @@ if(room = room1) {
 		if(obj_client.rumblePicking == "Gun" && global.attack == atk) {
 			show_debug_message("Here")
 			with(obj_client) {
-				node_send(buffer,"eventName","Rumble Select","Num",obj_client.index,"type","Gun","Index",other.spr)
+				node_send(buffer,"eventName","Rumble Select","Num",obj_client.index,"type","Gun","Index",other.atk.sprite)
 			}
 			obj_client.rumbleGun = atk;
 			audio_play_sound(snd_buy,1,false)
@@ -17,8 +17,7 @@ if(room = room1) {
 			show_debug_message(atk)
 			obj_client.rumblePicking = "Gun"
 			global.attack = atk;
-			global.atktext = scr_gun_name(atk)
-			show_debug_message(scr_gun_text(global.attack))
+			show_debug_message(global.attack.description)
 		}
 	} else {
 		//show_debug_message("wrong")

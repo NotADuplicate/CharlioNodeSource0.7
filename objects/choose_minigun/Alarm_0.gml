@@ -1,5 +1,4 @@
-global.attack = obj_minigun;
-global.atktext = "Minigun";
+global.attack = Abilities.minigun;
 
 global.statSource[4,0] = 7; //ammo;
 global.statSource[4,2] = -2; //mobility

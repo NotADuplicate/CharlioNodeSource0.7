@@ -7,7 +7,7 @@ if(held || ball_player.ninja) {
 		global.throwRange = 0;
 		node_send(buffer, "eventName", "Throw Sprite", "Num", ball_player.num, "Sprite", -1)
 	}
-	if(global.attack != obj_minigun) {
+	if(global.attack.bullet != obj_minigun) {
 		return;
 	}
 }
@@ -23,9 +23,9 @@ with(ball_player) {
 }
 if(ball_player.quickTap <= 0)
 	scr_primary_fire();
-if((global.attack == obj_grenade || global.attack == obj_minigun) && scr_shootable()) {
+if((global.attack.bullet == obj_grenade || global.attack.bullet == obj_minigun) && scr_shootable()) {
     global.slow = .5;
-    if(global.attack == obj_minigun) {
+    if(global.attack.bullet == obj_minigun) {
 		revving = 30;
 		with(obj_gun) {
 			if(num == ball_player.num) {

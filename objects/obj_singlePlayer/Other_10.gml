@@ -1,5 +1,7 @@
 /// @description Get the client to connect	
+instance_create(533,487,obj_start);
 instance_create(533,667,obj_disconnect);
+global.teamside = -1;
 with(inst_menuButton) {
 	x -= 500;
 }

@@ -10,7 +10,7 @@ function scr_shoot() {
 	    buffer_write(buffer, buffer_u16, xp);
 	    buffer_write(buffer, buffer_u16, yp);
 	    buffer_write(buffer,buffer_u16,round(dir));
-	    buffer_write(buffer,buffer_u8,global.attack);
+	    buffer_write(buffer,buffer_u8,global.attack.bullet);
 	    buffer_write(buffer,buffer_u8,obj_player.num);
 	    //global.ammo--;
 	    network_send_packet(obj_client.socket,buffer,buffer_tell(buffer));

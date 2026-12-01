@@ -5,8 +5,8 @@ if(timer < 250)
 if(global.stun != 0) {
 	timer = 0;
 }
-if(ball_player.quickTap > 0 && global.attack != other_bolt) {
-	if(global.attack == obj_grenade) {
+if(ball_player.quickTap > 0 && global.attack.bullet != other_bolt) {
+	if(global.attack.bullet == obj_grenade) {
 	    if(global.ammo > 0 && reload == 0 && scr_shootable()) {
 		
 	        xp = obj_player.x + lengthdir_x(35,point_direction(obj_player.x,obj_player.y,mouse_x,mouse_y));
@@ -25,7 +25,7 @@ if(ball_player.quickTap > 0 && global.attack != other_bolt) {
 	}
 }
 var dt = delta_time / 30000;
-if(global.attack == obj_minigun && timer > 1 && scr_shootable()) {
+if(global.attack.bullet == obj_minigun && timer > 1 && scr_shootable()) {
     if(revving <= 0) {
 		if(totalspray > 0) {
 			repeat(global.shooting) {

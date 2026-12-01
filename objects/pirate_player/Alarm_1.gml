@@ -4,7 +4,7 @@ if(MTF) { //if respawn as MTF
 	sprite_index = spr_purple;
 	hp = 200;
 	maxhp = 200;
-	global.attack = obj_shotgun;
+	global.attack = Abilities.shotgun;
 	spd = 10;
 	clip = 2;
 	pirate = false;

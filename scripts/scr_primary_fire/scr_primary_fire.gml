@@ -1,10 +1,10 @@
 function scr_primary_fire(){
-	if((global.ammo > 0 || global.attack = obj_bullet || global.attack = chad_bullet) && reload == 0 && scr_shootable()) {
+	if((global.ammo > 0 || global.attack.bullet == obj_bullet || global.attack.bullet == chad_bullet) && reload == 0 && scr_shootable()) {
 	} else {
 		return;
 	}
 	
-    switch(global.attack) {
+    switch(global.attack.bullet) {
         case obj_melee:
             scr_ball_shoot();
             reload = 30;
@@ -19,13 +19,13 @@ function scr_primary_fire(){
             scr_ball_ammo(1);
 			global.chargeGun++;
 			if(global.chargeGun > 3)
-				global.attack = chad_bullet
+				global.attack = Abilities.chargedPistol
         break;
         case chad_bullet:
             scr_ball_shoot();
             reload = 20;
 			global.chargeGun = 0;
-			global.attack = virgin_bullet
+			global.attack = Abilities.chargeGun
 			scr_player_move(point_direction(mouse_x,mouse_y,ball_player.x,ball_player.y),14);
 			if(global.upgraded)
 				scr_player_move(point_direction(mouse_x,mouse_y,ball_player.x,ball_player.y),14);
@@ -38,7 +38,7 @@ function scr_primary_fire(){
 		    xp = ball_player.x + lengthdir_x(15,dir);
 		    yp = ball_player.y + lengthdir_y(15,dir);
 		    buffer = ball_game.buffer;
-			node_send(buffer,"eventName","Bullet","X",xp,"Y",yp,"Dir",dir+curving,"Obj",global.attack,"Num",ball_player.num, "Primary", true)
+			node_send(buffer,"eventName","Bullet","X",xp,"Y",yp,"Dir",dir+curving,"Obj",global.attack.bullet,"Num",ball_player.num, "Primary", true)
 			if(curving == 0)
 				curving = 360;
 			else

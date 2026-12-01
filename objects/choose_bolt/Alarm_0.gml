@@ -1,5 +1,4 @@
-global.attack = other_bolt;
-global.atktext = "Rifle";
+global.attack = Abilities.rifle;
 
 global.statSource[4,0] = 8; //ammo;
 global.statSource[4,2] = -2; //mobility

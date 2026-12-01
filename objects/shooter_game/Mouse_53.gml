@@ -2,12 +2,12 @@
 if(global.ammo > 0 && instance_exists(obj_player)) {
     if(reload == 0) {
         dir = point_direction(obj_player.x,obj_player.y,mouse_x,mouse_y);
-        if(global.attack != obj_grenade && global.attack != "melee") {
+        if(global.attack.bullet != obj_grenade && global.attack.bullet != obj_melee) {
             reload = 30;
             buffer_seek(buffer, buffer_seek_start, 0);
             buffer_write(buffer, buffer_u8, 7); //bullet
             
-            if(global.attack == other_bolt) { //bolts spawn on top of player
+            if(global.attack.bullet == other_bolt) { //bolts spawn on top of player
                 buffer_write(buffer, buffer_u16, obj_player.x);
                 buffer_write(buffer, buffer_u16, obj_player.y);
             }
@@ -18,37 +18,37 @@ if(global.ammo > 0 && instance_exists(obj_player)) {
                 buffer_write(buffer, buffer_u16, yp);
             }
             buffer_write(buffer,buffer_u16,round(dir));
-            buffer_write(buffer,buffer_u8,global.attack);
+            buffer_write(buffer,buffer_u8,global.attack.bullet);
             
-            if(global.attack == other_bolt) {
+            if(global.attack.bullet == other_bolt) {
                 buffer_write(buffer,buffer_u8,obj_player.num);
                 buffer_write(buffer,buffer_u8,global.shooting);
             }
             
             network_send_packet(socket, buffer, buffer_tell(buffer));
             global.ammo--;
-            if(global.attack == other_bolt) {
+            if(global.attack.bullet == other_bolt) {
                 ins = instance_create(0,0,player_bolt);
                 ins.num = obj_player.num;
             }
-            if(global.attack == obj_bullet) {
+            if(global.attack.bullet == obj_bullet) {
                 reload = 20;
             }
         }
     }
-    if(global.attack = "melee") {
+    if(global.attack.bullet == obj_melee) {
         obj_player.dmg = obj_player.dmg*100;
         obj_player.alarm[5] = 5;
         global.ammo--;
     }
-    if(global.attack == obj_BFG) {
+    if(global.attack.bullet == obj_BFG) {
         global.attack = global.BFG;
         with(obj_player) {
             motion_add(other.dir+180,8);
         }
     }
 }
-if(global.attack == obj_grenade && instance_exists(obj_player)) {
+if(global.attack.bullet == obj_grenade && instance_exists(obj_player)) {
     timer = 0;
     obj_player.spd = obj_player.spd/2;
 }
@@ -57,7 +57,7 @@ if(global.attack == obj_grenade && instance_exists(obj_player)) {
 ///Shoot bullet (switch)
 timer = 0;
 if(global.ammo > 0 && instance_exists(obj_player) && reload == 0) {
-    switch(global.attack) {
+    switch(global.attack.bullet) {
         case obj_melee:
             scr_shoot();
             reload = 30;
@@ -96,12 +96,6 @@ if(global.ammo > 0 && instance_exists(obj_player) && reload == 0) {
             scr_ammo(1);
             reload = 30;
         break;
-        case "melee":
-            obj_player.dmg = obj_player.dmg*100;
-            obj_player.alarm[5] = 5;
-            scr_ammo(1);
-        break;
-        break;
         case obj_boomerang:
             scr_shoot();
             reload = 30;
@@ -109,7 +103,7 @@ if(global.ammo > 0 && instance_exists(obj_player) && reload == 0) {
         break;
     }
 }
-if((global.attack == obj_grenade || global.attack == obj_minigun) && instance_exists(obj_player)) {
+if((global.attack.bullet == obj_grenade || global.attack.bullet == obj_minigun) && instance_exists(obj_player)) {
     obj_player.spd = obj_player.spd/2;
     reload = 30;
 	totalspray = 0;

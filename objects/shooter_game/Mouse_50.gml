@@ -1,7 +1,7 @@
 /// @description Increment timer
 if(timer < 250)
     timer++;
-if(global.attack == obj_minigun && timer > 1) {
+if(global.attack.bullet == obj_minigun && timer > 1) {
     if(reload == 0) {
 		if(totalspray > 0) {
 			repeat(global.shooting) {

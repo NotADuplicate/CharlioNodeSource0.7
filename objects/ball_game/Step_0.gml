@@ -14,7 +14,7 @@ var reloadSpd = (ball_player.quickTap > 0) ? global.shooting*dt*4 : global.shoot
 ///Reload
 if(reload > 0) {
     reload-= reloadSpd;
-	if(global.attack == obj_shotgun && reload < 13*global.shooting*dt) {
+	if(global.attack.bullet == obj_shotgun && reload < 13*global.shooting*dt) {
 		if(!shotgunReload) {
 			shotgunReload = true;
 			scr_ball_sound(snd_shotgun,ball_player.x,ball_player.y)

@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_gun_sprite",
+  "%Name":"Rifle",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_gun_sprite",
+  "name":"Rifle",
   "parent":{
-    "name":"Ball",
-    "path":"folders/Scripts/Ball.yy",
+    "name":"Guns",
+    "path":"folders/Scripts/Guns.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

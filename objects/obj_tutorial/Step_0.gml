@@ -18,7 +18,7 @@ else if(stage == 1 && global.shop) {
 	remindingText = false;
 	textScale = 1;
 }
-else if(stage == 2 && global.attack != obj_bullet && global.shop == false) {
+else if(stage == 2 && global.attack.bullet != obj_bullet && global.shop == false) {
 	surface = false;
 	tutText = "Shooting guns requires ammo. \n Ammo is displayed at the top of the screen and on the bar below your character"
 	textX = 550;
@@ -39,7 +39,7 @@ if(stage == 3) {
 		surface = false;
 		textX = 550;
 		textY = 675;
-		//tutText = global.atktext + "\n" + scr_gun_text(global.attack)
+		//tutText = global.attack.name + "\n" + global.attack.description
 	}
 }
 if(stage == 4) {

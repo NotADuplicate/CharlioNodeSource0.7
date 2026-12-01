@@ -2,7 +2,9 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function GrenadeLauncher() constructor {
 	sprite = centered_gLauncher;
-	name = "Grenade Launcher"
+	held_sprite = spr_gLauncher;
+	name = "Grenade Launcher";
+	description = "Fire a grenade when you release left click. \n The longer you held click the longer the grenade takes to explode ";
 	text = @"Click to charge a grenade, release to shoot. The longer you held click the longer the grenade takes to explode. Quickly click to grenade jump."
 	bullet = obj_grenade;
 	unlocked = false;

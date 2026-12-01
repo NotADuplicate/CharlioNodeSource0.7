@@ -1,5 +1,4 @@
-global.attack = obj_boomerang;
-global.atktext = "Boomerang";
+global.attack = Abilities.boomerang;
 
 
 global.statSource[4,0] = 3; //ammo;

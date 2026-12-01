@@ -60,7 +60,7 @@ whirlwind = new Whirlwind();
 airstrike = new Airstrike();
 quickTap = new QuickTap();
 
-//Guns for AI
+//Primary weapons
 pistol = new Pistol();
 melee = new Melee();
 shotgun = new Shotgun();
@@ -68,14 +68,26 @@ grenade = new GrenadeLauncher();
 chargeGun = new ChargeGun();
 popGun = new PopGun();
 minigun = new Minigun();
+rifle = new Rifle();
+boomerang = new Boomerang();
+voidGun = new VoidGun();
+curveGun = new CurveGun();
+
+// Alternate projectiles used outside the standard gun list.
+chargedPistol = new ChargeGun(chad_bullet);
+bfg = {sprite: spr_BFG, held_sprite: spr_BFG, name: "BFG", bullet: obj_BFG, unlocked: false, description: ""};
+piratePistol = {sprite: spr_pistol, held_sprite: spr_pistol, name: "Pistol", bullet: pirate_bullet, unlocked: false, description: pistol.description};
+
+global.attack = pistol;
+global.holster = pistol;
 
 gunObjs = [pistol, melee, shotgun, grenade, chargeGun, popGun, minigun];
 
 global.unlocks = 0;
 
-global.loadoutSet[0] = [shuriken, flash, bloodshot, frost, armorBreak, cleaver, healBomb, blastOff, obj_ARbullet, virgin_bullet];
-global.loadoutSet[1] = [axe, dash, flareGun, molotov, block, rocket, implosion, heal, obj_grenade, obj_melee];
-global.loadoutSet[2] = [heal, junglePotion, finisher, glassShield, revive, milk, healBomb, deathtouch, obj_shotgun, obj_bullet];
+global.loadoutSet[0] = [shuriken, flash, bloodshot, frost, armorBreak, cleaver, healBomb, blastOff, popGun, chargeGun];
+global.loadoutSet[1] = [axe, dash, flareGun, molotov, block, rocket, implosion, heal, grenade, melee];
+global.loadoutSet[2] = [heal, junglePotion, finisher, glassShield, revive, milk, healBomb, deathtouch, shotgun, pistol];
 global.selectedLoadout = 1;
 simpleAbilities = [flash, shatter, finisher, frost, deathtouch, cleaver, bump, blastOff, axe, dash, flareGun, molotov, block, heal, healBomb, implosion];
 //simpleAbilities = [wall, oil, kick, enrage, glassShield, implosion, push, chomp, shatter, poisonDagger, revive, hook, curse, plasmaBomb, revive, ninjaSlash];

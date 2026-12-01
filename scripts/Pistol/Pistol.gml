@@ -2,8 +2,10 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function Pistol() constructor {
 	sprite = centered_pistol;
+	held_sprite = spr_pistol;
 	ammoCost = 0;
-	name = "Pistol"
+	name = "Pistol";
+	description = "Very low damage but hitting enemies regenerates ammo";
 	bullet = obj_bullet;
 	unlocked = false;
 

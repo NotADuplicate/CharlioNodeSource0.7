@@ -1,6 +1,6 @@
 /// @description Draw "Right"
 draw_self();
-draw_sprite(scr_gun_sprite(global.loadoutSet[global.selectedLoadout][loadoutNum]),0,x,y)
+draw_sprite(global.loadoutSet[global.selectedLoadout][loadoutNum].sprite,0,x,y)
 /*if(surface_exists(global.shopSurf)) { 
 	if(global.shop && global.shopState == "Abilities") {
 		surface_set_target(global.shopSurf);

@@ -2,8 +2,10 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function PopGun() constructor {
 	sprite = spr_popGun;
+	held_sprite = sprite;
 	ammoCost = 1;
-	name = "Pop Gun"
+	name = "Pop Gun";
+	description = "Can fire as fast as you can click but you have a limited clip that is displayed above your character";
 	bullet = obj_ARbullet;
 	unlocked = true;
 

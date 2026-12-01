@@ -1,5 +1,4 @@
-global.attack = obj_curve;
-global.atktext = "Curve Gun";
+global.attack = Abilities.curveGun;
 
 global.statSource[4,0] = 6; //ammo;
 global.statSource[4,2] = 0; //mobility

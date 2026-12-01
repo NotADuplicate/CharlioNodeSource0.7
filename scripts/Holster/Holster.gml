@@ -15,7 +15,7 @@ function Holster() constructor {
 		global.holster = global.attack
 		global.attack = switching;
 		with(ball_game) {
-			node_send(buffer,"eventName","Extra Shit 2","Gun Name",scr_gun_name(global.attack), "Gun Num", ball_player.num);
+			node_send(buffer,"eventName","Extra Shit 2","Gun Name",global.attack.name, "Gun Num", ball_player.num);
 		}
 	}
 }

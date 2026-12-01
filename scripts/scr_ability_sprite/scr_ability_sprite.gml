@@ -177,7 +177,7 @@ function scr_ability_sprite(ability){
 			return(spr_meat);
 		break;
 		case "Holster":
-			//spr = scr_gun_sprite(global.holster)
+			//spr = global.holster.sprite
 			return(spr_holster);
 		break;
 		case "Quick Tap":

@@ -2,8 +2,10 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function Shotgun() constructor {
 	sprite = centered_shotgun;
+	held_sprite = spr_shotgun;
 	ammoCost = 2;
-	name = "Shotgun"
+	name = "Shotgun";
+	description = "Slow firing and short range but deals huge damage up close. \nGood for pushing the ball and defending against attackers.";
 	bullet = obj_shotgun;
 	unlocked = true;
 

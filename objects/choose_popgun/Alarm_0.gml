@@ -1,5 +1,4 @@
-global.attack = obj_ARbullet;
-global.atktext = "Pop Gun";
+global.attack = Abilities.popGun;
 
 global.statSource[4,0] = 9; //ammo;
 global.statSource[4,2] = 0; //mobility

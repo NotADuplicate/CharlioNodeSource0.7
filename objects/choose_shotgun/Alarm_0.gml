@@ -1,5 +1,4 @@
-global.attack = obj_shotgun;
-global.atktext = "Shotgun";
+global.attack = Abilities.shotgun;
 
 global.statSource[4,0] = 5; //ammo;
 global.statSource[4,2] = 0; //mobility

@@ -26,7 +26,7 @@ function scr_rumble_select(type, selecter, index){
 		case "Gun":
 			show_debug_message("Destroying gun")
 			with(inst_atk) {
-				if(spr == index) {
+				if(atk.sprite == index) {
 					instance_destroy();
 				}
 			}

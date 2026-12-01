@@ -577,17 +577,9 @@ function scr_ball_receive() {
 			}
 		break;
 		case "Gun Picked":
-			gunName = buffer[? "Gun Name"];
+			var gunName = buffer[? "Gun Name"];
 			var gunNum = buffer[? "Num"];
-			var gunObj = noone;
-			with(obj_gun) {
-				if(self.num == gunNum) { gunObj = self; }
-			}
-			if(gunObj == noone) {
-				gunObj = instance_create(0,0,obj_gun);
-				gunObj.num = gunNum;
-			}
-			scr_gunVisual(gunName,gunObj);
+			scr_gunVisual(gunName,scr_get_or_create_gun(gunNum));
 		break;
 		case "Telekenesis Point":
 			

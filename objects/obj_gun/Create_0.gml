@@ -25,4 +25,5 @@ swung = false;
 chargeGun = 0;
 depth = -1;
 
+sprite_index = Abilities.pistol.held_sprite;
 bullet = obj_bullet;

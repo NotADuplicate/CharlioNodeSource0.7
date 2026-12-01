@@ -209,10 +209,10 @@ if(passiveSelected) {
 }
 else {
 	selectedTitle = "SELECTED WEAPON";
-	selectedName = scr_gun_name(global.attack);
+	selectedName = global.attack.name;
 	selectedType = "PRIMARY WEAPON";
-	selectedText = scr_gun_text(global.attack)
-	selectedSprite = scr_gun_sprite(global.attack);
+	selectedText = global.attack.description
+	selectedSprite = global.attack.sprite;
 	buttonText = "EQUIP — FREE";
 	buttonEnabled = true;
 }
@@ -231,11 +231,7 @@ draw_rectangle_color(
 );
 
 if(sprite_exists(selectedSprite)) {
-	if(global.selectedOption == "Weapon") {
-		draw_sprite_ext(selectedSprite,0,635,168,2,2,0,c_white,1);
-	} else {
-		draw_sprite_ext(selectedSprite,0,650,168,2,2,0,c_white,1);
-	}
+	draw_sprite_ext(selectedSprite,0,650,168,2,2,0,c_white,1);
 }
 
 draw_set_halign(fa_left);

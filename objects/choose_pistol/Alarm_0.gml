@@ -1,5 +1,4 @@
-global.attack = obj_bullet;
-global.atktext = "Pistol";
+global.attack = Abilities.pistol;
 
 global.statSource[4,0] = 0; //ammo;
 global.statSource[4,2] = 0; //mobility

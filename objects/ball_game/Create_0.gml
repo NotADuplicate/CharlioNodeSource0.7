@@ -87,8 +87,13 @@ global.xpMax = 1500
 global.coolReduc = 1;
 global.garren = 0;
 
+if(global.gameMode == "Simple") {
+	global.attack = Abilities.pistol;
+	global.holster = Abilities.pistol;
+}
+
 if(global.gameMode == "Rumble") { //if rumble gamemode, don't override abilities
-	global.attack = obj_client.rumbleGun;
+	global.attack = obj_client.rumbleGun ?? Abilities.pistol;
 	alarm[4] = 15; //send gun sprite
 } else {
 	global.Q = 0;

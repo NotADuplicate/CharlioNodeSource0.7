@@ -3,7 +3,7 @@ atk = atk/1.5
 /*switch(global.ult) {
     case "Big Gun":
         global.BFG = global.attack;
-        global.attack = obj_BFG;
+        global.attack = Abilities.bfg;
         scr_ammo(-1);
     break;
     case "Ammo":

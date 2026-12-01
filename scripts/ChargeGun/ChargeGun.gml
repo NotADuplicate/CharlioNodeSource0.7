@@ -1,10 +1,12 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
-function ChargeGun() constructor {
+function ChargeGun(projectile = virgin_bullet) constructor {
 	sprite = centered_chargeGun;
+	held_sprite = spr_chargeGunWeak;
 	ammoCost = 1;
-	name = "Charge Pistol"
-	bullet = virgin_bullet;
+	name = "Charge Pistol";
+	description = "Very weak bullets but every 5th shot is extremely powerful";
+	bullet = projectile;
 	unlocked = true;
 
 	minRange = 60;

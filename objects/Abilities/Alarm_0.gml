@@ -60,14 +60,14 @@ repeat(array_length(list)) {
 	i++;
 }
 
-gun[0] = obj_bullet;
-gun[1] = obj_melee;
-gun[2] = virgin_bullet;
-gun[3] = obj_ARbullet;
-gun[4] = obj_shotgun;
-gun[5] = obj_minigun;
-gun[6] = obj_grenade;
-gun[7] = other_bolt;
-gun[8] = obj_boomerang;
-gun[9] = obj_void;
-gun[10] = obj_curve;
+gun[0] = pistol;
+gun[1] = melee;
+gun[2] = chargeGun;
+gun[3] = popGun;
+gun[4] = shotgun;
+gun[5] = minigun;
+gun[6] = grenade;
+gun[7] = rifle;
+gun[8] = boomerang;
+gun[9] = voidGun;
+gun[10] = curveGun;

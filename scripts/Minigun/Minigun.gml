@@ -2,8 +2,10 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function Minigun() constructor {
 	sprite = centered_minigun;
+	held_sprite = nad_minigun;
 	ammoCost = 1;
-	name = "Minigun"
+	name = "Minigun";
+	description = "Hold down click to rev up and then fire a stream of bullets.";
 	bullet = obj_minigun;
 	unlocked = false;
 	text = "Slows you down to rev up, and consumes lots of ammo.\n Extreme damage, extreme ball push"

@@ -1,2 +1,2 @@
 ///Increase maxhp
-global.attack = obj_shotgun;
+global.attack = Abilities.shotgun;

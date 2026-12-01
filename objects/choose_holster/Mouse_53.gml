@@ -15,6 +15,5 @@ if(global.shop && global.shopState == "Abilities") {
 		global.statCC = statCC 
 		global.statDef = statDef 
 		global.holster = global.attack;
-		global.holsterText = global.atktext;
 	}
 }

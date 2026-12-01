@@ -18,8 +18,9 @@ if(spectating) {
 
 	///Go to random place
 	visible = true;
+	gun = scr_get_or_create_gun(num);
 	if(global.gameMode == "Royale") {
-		global.attack = obj_bullet;
+		global.attack = Abilities.pistol;
 		spawn = instance_find(royale_spwanPoints,(num+seed) mod instance_number(royale_spwanPoints))
 		x = spawn.x;
 		y = spawn.y;
@@ -38,16 +39,14 @@ if(spectating) {
 				other.y = y;
 			}
 		}
-	if(global.atktext != "Pistol") {
-		with(ball_game) {
-			node_send(buffer,"eventName","Gun Picked","Gun Name",global.atktext, "Num", ball_player.num);
+		if(global.attack.name != "Pistol") {
+			with(ball_game) {
+				node_send(buffer,"eventName","Gun Picked","Gun Name",global.attack.name, "Num", other.num);
+			}
 		}
-	}
 	}
 	startingX = x;
 	startingY = y;
-	gun = instance_create(0,0,obj_gun)
-	gun.num = num;
 }
 
 nameUI = instance_create(0,0,obj_playerName);

@@ -1,6 +1,6 @@
 /// @description Fire grenade
 if(room != demo_room) { return; }
-if(global.attack == obj_grenade && global.slow < 1) {
+if(global.attack.bullet == obj_grenade && global.slow < 1) {
     if(global.ammo > 0 && reload == 0 && scr_shootable()) {
 		
         xp = obj_player.x + lengthdir_x(35,point_direction(obj_player.x,obj_player.y,mouse_x,mouse_y));
@@ -19,7 +19,7 @@ if(global.attack == obj_grenade && global.slow < 1) {
 timer = 0;
 
 ///Spray minigun
-if(global.attack == obj_minigun && instance_exists(ball_player)) {
+if(global.attack.bullet == obj_minigun && instance_exists(ball_player)) {
     spray = backlog;
     backlog = 0;
 	revving = 100
@@ -33,7 +33,7 @@ if(global.attack == obj_minigun && instance_exists(ball_player)) {
 }
 
 ///Fire BFG
-if(global.attack == obj_BFG && global.shop == false) {
+if(global.attack.bullet == obj_BFG && global.shop == false) {
     scr_ball_shoot();
     global.attack = global.BFG;
 }
