@@ -59,7 +59,7 @@ else if(global.gameMode == "Simple") {
 			yPos = 4740 + 70*floor(i/4)
 			ins = instance_create(xPos,yPos,inst_atk);
 			ins.atk = gun.bullet;
-			ins.spr = scr_gun_sprite(gun.bullet);
+			ins.spr = gun.sprite;
 			i++;
 		}
 		gunIndex++;

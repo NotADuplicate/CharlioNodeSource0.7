@@ -1,7 +1,7 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function Shotgun() constructor {
-	sprite = spr_blood;
+	sprite = centered_shotgun;
 	ammoCost = 2;
 	name = "Shotgun"
 	bullet = obj_shotgun;

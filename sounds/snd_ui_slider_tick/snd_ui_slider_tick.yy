@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_checkbox_off",
+  "%Name":"snd_ui_slider_tick",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,17 +10,17 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.13,
+  "duration":0.05,
   "exportDir":"",
-  "name":"snd_checkbox_off",
+  "name":"snd_ui_slider_tick",
   "parent":{
     "name":"UISounds",
     "path":"folders/Sounds/UISounds.yy",
   },
-  "preload":false,
+  "preload":true,
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_checkbox_off.wav",
-  "volume":1.0,
+  "soundFile":"snd_ui_slider_tick.wav",
+  "volume":0.49,
 }

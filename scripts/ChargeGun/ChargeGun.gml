@@ -1,7 +1,7 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function ChargeGun() constructor {
-	sprite = spr_chargeGun;
+	sprite = centered_chargeGun;
 	ammoCost = 1;
 	name = "Charge Pistol"
 	bullet = virgin_bullet;

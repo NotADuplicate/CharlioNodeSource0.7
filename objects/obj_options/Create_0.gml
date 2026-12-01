@@ -5,6 +5,8 @@ xp2 = 1000;
 yp = 40;
 global.options = false;
 global.optionState = "General";
+uiSoundOpen = global.options;
+uiSoundTab = global.optionState;
 
 scr_load_options();
 

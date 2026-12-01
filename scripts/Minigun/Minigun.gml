@@ -1,7 +1,7 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function Minigun() constructor {
-	sprite = spr_minigun;
+	sprite = centered_minigun;
 	ammoCost = 1;
 	name = "Minigun"
 	bullet = obj_minigun;

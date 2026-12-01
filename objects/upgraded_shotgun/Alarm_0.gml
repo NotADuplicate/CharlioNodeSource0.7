@@ -6,7 +6,7 @@ repeat(10) {
 	ins.image_yscale *= 2;
     ins.dmg = 19;
     ins.num = num;
-	ins.icon = spr_shot;
+	ins.icon = centered_shotgun;
     ins.direction = direction+random_range(-30/scope,30/scope);
     ins.speed = random_range(20,26);
 	ins.ammo = false;

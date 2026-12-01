@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":4.92263,
+  "duration":4.9226303,
   "exportDir":"",
   "name":"snd_countdown",
   "parent":{

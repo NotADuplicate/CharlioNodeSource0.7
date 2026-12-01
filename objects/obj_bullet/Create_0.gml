@@ -9,5 +9,5 @@ portaled = false
 image_xscale = .75;
 image_yscale = .7;
 scr_ball_sound(snd_shot,x,y)
-icon = spr_pistol;
+icon = centered_pistol;
 scope = 1;

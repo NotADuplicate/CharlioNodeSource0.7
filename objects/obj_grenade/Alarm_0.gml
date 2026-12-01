@@ -3,7 +3,7 @@ lighting_flash(x, y, 0.5);
 dir = 0;
 repeat(12) {
     ins = instance_create(x,y,obj_explosion);
-	ins.icon = spr_gLauncher
+	ins.icon = centered_gLauncher
 	ins.attack = true;
     ins.num = num;
     ins.dmg = 10;
@@ -13,7 +13,7 @@ repeat(12) {
 }
 ob = instance_create(x,y,obj_blast);
 ob.attack = true;
-ob.icon = spr_gLauncher
+ob.icon = centered_gLauncher
 ob.num = num;
 instance_destroy();
 

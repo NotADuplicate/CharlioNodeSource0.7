@@ -337,8 +337,10 @@ function scr_ball_receive() {
 			}
 		break;
 		case "Open Gates":
-			instance_create(0,0,obj_music);
-			ball_game.startingSound = true;
+			if(!instance_exists(obj_music)) {
+				instance_create(0,0,obj_music);
+				ball_game.startingSound = true;
+			}
 		break;
 		case "Swap":
 			num = buffer[? "Num"]

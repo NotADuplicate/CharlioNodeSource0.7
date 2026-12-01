@@ -9,4 +9,4 @@ ammo = true;
 portaled = false
 image_xscale = 1.25;
 image_yscale = 1.25;
-icon = spr_chargeGun
+icon = centered_chargeGun
