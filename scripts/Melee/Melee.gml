@@ -81,7 +81,7 @@ function Melee() constructor {
 	
 	static ballShoot = function(ai) {
 		with(ai) {
-			if(reload == 0 && ammo > 3 && random(1) > 0.25 && point_distance(x,y, targetX, targetY) < 40) {
+			if(reload == 0 && point_distance(x,y, targetX, targetY) < 40 && ((ammo > 3 && random(1) > 0.75) || point_distance(x,y,tower.x,tower.y) < 150)) {
 				show_debug_message("Shoot");
 				dir = point_direction(pushPos.x,pushPos.y,obj_bigBall.x,obj_bigBall.y)
 				other.aiUse(self,dir);

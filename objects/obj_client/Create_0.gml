@@ -1,4 +1,5 @@
 /// @description Create buffer
+global.serverip = "jazure.net";
 #macro network_send_packet network_send_packetudp
 var size = 1024;
 var type = buffer_grow;

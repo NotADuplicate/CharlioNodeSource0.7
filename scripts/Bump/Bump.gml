@@ -20,4 +20,33 @@ function Bump() constructor {
 		}
 		else { return(0); }
 	}
+	
+	static aiUse = function(ai, dir) {
+		ai.ammo -= ammoCost;
+		dir += random_range(-1,1) * ai.inaccuracy;
+		node_send(ball_game.buffer,"eventName","Bullet","Num",ai.num,"X", ai.x, "Y", ai.y, "Obj", obj_bump, "Dir", dir)
+	}
+	
+	static aiConsider = function(ai) {
+		switch(ai.state) {
+			case "Flee":
+				if(ai.enemyDistances[ai.mistakes*2]<30 && random_range(0,1) > 0.5) {
+					aiUse(ai, point_direction(ai.x,ai.y,ai.enemy.x,ai.enemy.y))
+				}
+			break;
+			case "Push":
+				with(ai) {
+					if(point_distance(x,y, obj_bigBall.x,obj_bigBall.y) < 60 && ((random(1) > 0.95) || point_distance(x,y,tower.x,tower.y) < 150)) {
+						dir = point_direction(pushPos.x,pushPos.y,obj_bigBall.x,obj_bigBall.y)
+						other.aiUse(self,dir);
+					}
+				}
+			break;
+		}
+	}
+	
+	static aiDecisions = function(ai) {
+		if(ai.enemyDistances[0]-30 < ai.fightingDist - ai.enemyDistances[0]) { ai.fightingDist = 30; }
+		return;
+	}
 }

@@ -28,7 +28,7 @@ if(global.shop) {
 				return;
 			}
 			global.levelSpent = 12;
-			audio_play_sound(snd_buy,1,false)
+			audio_play_sound(snd_buy,1,false,global.sfxVolume)
 			
 			with(ball_game) {
 				node_send(buffer,"eventName","Loadout","Num",ball_player.num,"Slot",5,"Ability",-1, "PassiveIndex", global.selectedPassive.passiveIndex)

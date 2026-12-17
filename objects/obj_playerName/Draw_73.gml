@@ -7,7 +7,7 @@ if((sameTeam || (seen && link.seen==0)) && link.visible) {
 		draw_healthbar(round(x)-20,round(y)-(13*(link.image_yscale))-9,round(x)+20,round(y)-(10*(link.image_yscale))-19,200*(link.hp-link.maxhp)/link.maxhp,c_green,c_aqua,c_aqua,0,true,true); //draw overheal
 
 	if(link.object_index == ball_player) {
-		draw_healthbar(x-20,y+26,x+20,y+20,(global.ammo/global.maxAmmo)*100,c_ltgray,c_red,c_green,0,true,true);
+		draw_healthbar(x-20,y+30,x+20,y+25,(global.ammo/global.maxAmmo)*100,c_ltgray,c_red,c_green,0,true,true);
 		if(link.back > 0)
 			draw_healthbar(round(x)-30,round(y)-36,round(x)+30,round(y)-28,(link.back/link.backMax)*100,c_ltgray,c_white,c_white,0,true,true);
 		if(global.boot == "Charge" && charge > 0) 

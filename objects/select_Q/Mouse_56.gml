@@ -60,7 +60,7 @@ if(room != room1 && global.shop && global.shopState == "Abilities") {
 				with(ball_game) {
 					node_send(buffer,"eventName","Loadout","Num",ball_player.num,"Slot",other.slot,"Ability",global.utilityClass.abilityIndex)
 				}
-				audio_play_sound(snd_buy,1,false)
+				audio_play_sound(snd_buy,1,false,global.sfxVolume)
 			}
 			global.levelSpent = 12;
 		}

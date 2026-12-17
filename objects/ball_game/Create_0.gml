@@ -161,3 +161,5 @@ global.damageSources = ds_list_create();
 alarm[6] = 90; //dc timeout
 malpractice = 0;
 global.UI = true;
+
+audio_sound_gain(global.music,0,500)

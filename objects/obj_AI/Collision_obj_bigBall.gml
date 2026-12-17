@@ -4,7 +4,7 @@ if(other.murderball) {
 }
 // Repositioning/retreating must not repeatedly shove the ball backwards.
 if (state == "Escape Tower" || (state == "Push" && walkingAround)) exit;
-if (state == "Push" && is_struct(pushPos)) {
+if (state == "Push" && !ballDislodging && is_struct(pushPos)) {
 	// The ball can cross the bot between navigation updates.
 	var _forward = (other.x - x) * (other.x - pushPos.x)
 		+ (other.y - y) * (other.y - pushPos.y);

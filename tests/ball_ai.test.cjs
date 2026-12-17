@@ -22,6 +22,7 @@ function world() {
     ballBodyContact: false, ballBodyPushTime: 0, ballPushStallTime: 0,
     ballProgressX: 512, ballProgressY: 512, ballStageGoal: null, ballRecoveryGoal: null,
     ballDislodgeTime: 0, ballDislodgeX: 512, ballDislodgeY: 512,
+    ballDislodging: false, ballDislodgeTargetX: 400, ballDislodgeTargetY: 512,
     delta_time: 1000000 / 30,
     ballApproachProgressX: 400, ballApproachProgressY: 512, ballApproachNoProgressTime: 0,
     skirmishTowerWaitTime: 0, skirmishTowerEnemy: null, enemy: null,
@@ -624,7 +625,8 @@ test('an already-clear bot walks into contact instead of retreating farther or i
     c.scr_ball_approach();
     assert.ok(c.active != null);
     const end = paths.get(c.active).at(-1);
-    assert.ok(Math.hypot(end[0] - ball.x, end[1] - ball.y) < ball.radius);
+    assert.ok(Math.hypot(end[0] - ball.x, end[1] - ball.y) <= ball.radius + 16 + 0.01);
+    assert.ok(end[0] < ball.x && end[1] < ball.y, 'drive through the ball instead of stopping short');
     assert.equal(c.walkingAround, false);
     assert.equal(c.ballStageGoal, null);
     assert.equal(c.x, ball.x + 150); assert.equal(c.y, ball.y + 150);
@@ -642,7 +644,7 @@ test('a stale waypoint far from the ball cannot keep a runaway Push route alive'
   c.scr_ball_approach();
   assert.notEqual(c.active, route);
   const end = paths.get(c.active).at(-1);
-  assert.ok(Math.hypot(end[0] - ball.x, end[1] - ball.y) < ball.radius);
+  assert.ok(Math.hypot(end[0] - ball.x, end[1] - ball.y) <= ball.radius + 16 + 0.01);
   assert.equal(c.ballStageGoal, null);
 });
 test('corner clearance never creates a path endpoint beyond the map bounds', () => {
@@ -673,7 +675,7 @@ test('corner wall geometry falls back to body contact and applies a collision im
   assert.equal(c.walkingAround, false);
   assert.ok(c.active != null);
   const end = paths.get(c.active).at(-1);
-  assert.ok(Math.hypot(end[0] - ball.x, end[1] - ball.y) < ball.radius);
+  assert.ok(end[0] < ball.x && end[1] < ball.y, 'reach the corner side of the ball');
   c.x = end[0]; c.y = end[1];
   let impulses = 0;
   Object.assign(c, {
@@ -696,7 +698,7 @@ test('a missing objective heading still permits direct corner contact', () => {
   assert.equal(c.walkingAround, false);
   assert.ok(c.ballDislodgeTime > 0);
   const end = paths.get(c.active).at(-1);
-  assert.ok(Math.hypot(end[0] - ball.x, end[1] - ball.y) < ball.radius);
+  assert.ok(end[0] > ball.x, 'drive past the centre instead of stopping on the approach side');
 });
 test('a body nudge expires after half a second or earlier ball movement', () => {
   const {c, ball} = world();
@@ -817,5 +819,58 @@ test('small existing wall-contact overlap permits sliding but still rejects push
   c.collision_circle = (x, y, r) => y - r <= 480 ? 'wall' : null;
   assert.equal(c.scr_ball_push_clear(1, 0), true);
   assert.equal(c.scr_ball_push_clear(0, -1), false);
+});
+test('Travel Ball parked outside tower range claims Push instead of waiting forever', () => {
+  const {c, ball, towers} = world();
+  c.state = 'Travel Ball'; c.x = 188;
+  ball.x = 480;
+  towers.push({x: 512, y: 512, hp: 100, num: 2, bigRange: 260, target: 'ball'});
+  c.enemy = {x: 1000, y: 1000, hp: 250, frost: 0};
+  c.targetX = ball.x; c.targetY = ball.y; c.scr_ai_safe_tower_target();
+  assert.equal(c.targetX, 188);
+  assert.ok(Math.hypot(c.x - ball.x, c.y - ball.y) > 150);
+  installStepEvent(c, ball);
+  c.aiStepEvent();
+  assert.equal(c.state, 'Push');
+  assert.equal(c.alarm[2], 1);
+});
+test('Travel Ball can acquire the ball without a live enemy, including at low health', () => {
+  for (const health of [250, 50]) {
+    const {c, ball} = world();
+    c.state = 'Travel Ball'; c.hp = health; c.enemy = null;
+    installStepEvent(c, ball);
+    c.aiStepEvent();
+    assert.equal(c.state, 'Push'); assert.equal(c.alarm[2], 1);
+  }
+});
+test('physical ball contact can acquire Push when its centre ray touches a wall', () => {
+  const {c, ball} = world();
+  c.state = 'Travel Ball'; c.x = ball.x - 30;
+  c.enemy = {x: 1000, y: 1000, hp: 250, frost: 0};
+  c.collision_line = () => 'wall';
+  c.place_meeting = (x, y, object) => object === 'ball';
+  installStepEvent(c, ball);
+  c.aiStepEvent();
+  assert.equal(c.state, 'Push');
+});
+test('tower-boundary acquisition selects Forward for a real teammate pusher', () => {
+  const {c, ball, towers, bots} = world();
+  c.state = 'Travel Ball'; c.x = 188; ball.x = 480;
+  towers.push({x: 512, y: 512, hp: 100, num: 2, bigRange: 260, target: 'ball'});
+  bots.push({team: c.team, state: 'Push'});
+  c.global.aiPushing[c.team] = false; // Do not rely on a stale shared flag.
+  installStepEvent(c, ball); c.aiStepEvent();
+  assert.equal(c.state, 'Forward');
+});
+test('tower acquisition does not claim Push through a wall or far from the boundary', () => {
+  const {c, ball, towers} = world();
+  c.state = 'Travel Ball'; c.x = 188; ball.x = 480;
+  towers.push({x: 512, y: 512, hp: 100, num: 2, bigRange: 260, target: 'ball'});
+  c.collision_line = () => 'wall';
+  assert.equal(c.scr_ai_ready_to_push_ball(), false);
+  c.collision_line = () => null; c.x = 100;
+  assert.equal(c.scr_ai_ready_to_push_ball(), false);
+  c.x = 188; towers[0].num = 1;
+  assert.equal(c.scr_ai_ready_to_push_ball(), false);
 });
 console.log(count + ' checks passed (mock engine; in-game playtest still required).');

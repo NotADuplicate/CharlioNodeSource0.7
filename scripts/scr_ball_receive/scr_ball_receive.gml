@@ -5,11 +5,6 @@ function scr_ball_receive() {
 	switch(message_id) {
 	    case 0:
 	        global.game = buffer_read(buffer,buffer_string);
-	    case 1: 
-	        xp = buffer_read(buffer, buffer_u16);
-	        yp = buffer_read(buffer, buffer_u16);
-	        instance_create(xp,yp,obj_click);
-	    break;
 		case "Ping":
 			num = buffer[? "Num"];
 			global.ping[num] = buffer[? "Ping"]

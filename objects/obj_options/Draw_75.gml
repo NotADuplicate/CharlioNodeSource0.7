@@ -116,14 +116,14 @@ if(firstDraw || wipe) {
 
 		case "Audio":
 			draw_rectangle_color(
-				150,135,800,500,
+				150,135,800,610,
 				panelRaised,panelRaised,
 				panelRaised,panelRaised,
 				false
 			);
 
 			draw_set_color(gold);
-			draw_rectangle(150,135,800,500,true);
+			draw_rectangle(150,135,800,610,true);
 
 			draw_rectangle_color(
 				150,135,300,168,

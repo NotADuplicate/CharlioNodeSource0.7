@@ -62,7 +62,7 @@ function Shotgun() constructor {
 	
 	static ballShoot = function(ai) {
 		with(ai) {
-			if(reload == 0 && ammo > 4 && random(1) > 0.5 && point_distance(x,y, targetX, targetY) < 40) {
+			if(reload == 0 && point_distance(x,y, targetX, targetY) < 40 && ((ammo > 4 && random(1) > 0.85) || point_distance(x,y,tower.x,tower.y) < 150)) {
 				show_debug_message("Shoot");
 				dir = point_direction(pushPos.x,pushPos.y,obj_bigBall.x,obj_bigBall.y)
 				other.aiUse(self,dir);

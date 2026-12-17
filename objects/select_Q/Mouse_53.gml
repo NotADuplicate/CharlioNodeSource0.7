@@ -7,7 +7,7 @@ if(room == room1) { //instant buy for rumble mode
 		}
 		show_debug_message("Rumble select ability")
 		show_debug_message(variable_global_get(other.abilityVar).abilityIndex)
-		audio_play_sound(snd_buy,1,false)
+		audio_play_sound(snd_buy,1,false,global.sfxVolume)
 	}
 }
 else if(global.shop && global.shopState == "Abilities") {

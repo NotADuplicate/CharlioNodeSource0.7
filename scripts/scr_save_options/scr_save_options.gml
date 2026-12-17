@@ -19,6 +19,7 @@ function scr_save_options(){
 	ini_write_string("Save1","backbutton",global.backbutton);
 	ini_write_real("Save1","backKey",global.backKey);
 	ini_write_real("Save1", "musicVolume", global.musVolume);
+	ini_write_real("Save1", "sfxVolume", global.sfxVolume);
 	ini_write_real("Save1", "soundVolume", global.vol);
 	ini_write_real("Save1", "screenShake", global.shakeVol);
 	ini_write_real("Save1","mapToggle",global.mapToggle);

@@ -1,4 +1,4 @@
-/// @description 
+/*// @description 
 if(obj_client.rumbleSetup) {
 	if(obj_client.rumblePicking == "Ability") {
 		draw_text_transformed(820,300,global.utilityClass.name,2,2,0);

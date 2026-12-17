@@ -23,5 +23,5 @@ if(global.ballGameOver != 0) {
 
 	depth = obj_shop.depth-10;
 
-	audio_play_sound(snd_ending,1,false,1,1.8)
+	audio_play_sound(snd_ending,1,false,global.sfxVolume,1.8)
 }

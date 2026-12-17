@@ -1,5 +1,5 @@
 /// @description Initialize Client
-global.serverip = "jazure.net";
+show_debug_message(global.serverip)
 socket = network_create_socket(network_socket_udp)
 var spec = global.spectator;
 global.spectator = false;

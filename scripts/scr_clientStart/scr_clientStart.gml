@@ -10,7 +10,7 @@ function scr_clientStart(){
 		}
 		var i = 0;
 		var j = 0;
-		show_debug_message("lOADOING lOADOUTS")
+		/*show_debug_message("lOADOING lOADOUTS")
 		while(i < 3) {
 			while(j < 8) {
 				loadoutSlot = ini_read_string("Save1", "Loadout" + string(i) + string(j),"");
@@ -25,7 +25,7 @@ function scr_clientStart(){
 				j++;
 			}
 			i++;
-		}
+		}*/
 	}
 	else {
 		global.name = get_string("What's your name?",choose("Nerd","Fool","Chief","Bro","Homie","King","Homeslice","Dude","Gamer"));

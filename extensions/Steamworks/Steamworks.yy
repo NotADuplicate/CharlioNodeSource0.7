@@ -12,7 +12,7 @@
   "author":"",
   "classname":"",
   "ConfigValues":{},
-  "copyToTargets":2,
+  "copyToTargets":66,
   "description":"",
   "exportToGame":true,
   "extensionVersion":"2.3.0",

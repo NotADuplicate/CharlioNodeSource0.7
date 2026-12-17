@@ -7,7 +7,7 @@ if(global.options && global.optionState = "Audio") {
 		global.vol = (mouse_x-xp)/4;
 		audio_master_gain((global.vol/100));
 		if(round(global.vol) != previousTick && current_time-uiLastTick >= 60) {
-			audio_play_sound(snd_ui_slider_tick,1,false);
+			audio_play_sound(snd_ui_slider_tick,1,false,global.sfxVolume);
 			uiLastTick = current_time;
 		}
 	}

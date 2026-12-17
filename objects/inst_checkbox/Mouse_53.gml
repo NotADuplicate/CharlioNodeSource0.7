@@ -8,6 +8,6 @@ if(global.options && mouse_x > xp-20 && mouse_x < xp + 20 && mouse_y > yp-20 && 
 	event_user(0);
 	var isChecked = sprite_index == spr_checkedbox;
 	if(wasChecked != isChecked) {
-		audio_play_sound(isChecked ? snd_ui_checkbox_on : snd_ui_checkbox_off,1,false);
+		audio_play_sound(isChecked ? snd_ui_checkbox_on : snd_ui_checkbox_off,1,false,global.sfxVolume);
 	}
 }

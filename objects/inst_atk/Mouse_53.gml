@@ -10,7 +10,7 @@ if(room = room1) {
 				node_send(buffer,"eventName","Rumble Select","Num",obj_client.index,"type","Gun","Index",other.atk.sprite)
 			}
 			obj_client.rumbleGun = atk;
-			audio_play_sound(snd_buy,1,false)
+			audio_play_sound(snd_buy,1,false,global.sfxVolume)
 		} else {
 			show_debug_message(obj_client.rumblePicking)
 			show_debug_message(global.attack)

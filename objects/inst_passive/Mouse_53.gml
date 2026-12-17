@@ -9,7 +9,7 @@ if(room == room1) { //get for rumble mode
 			with(obj_client) {
 				node_send(buffer,"eventName","Rumble Select","Num",obj_client.index,"type","Passive","Index",other.passiveIndex)
 			}
-			audio_play_sound(snd_buy,1,false)
+			audio_play_sound(snd_buy,1,false,global.sfxVolume)
 		}
 	}
 	else 
@@ -24,7 +24,7 @@ else if(global.shop && global.shopState == "Passives" && active) {
 		global.selectedPassive = Passives.list[passiveIndex];
 		global.selectedPassive.stacks = stacks;
 		if(selected == 1 && global.instantConfirm) {
-			audio_play_sound(snd_buy,1,false)
+			audio_play_sound(snd_buy,1,false,global.sfxVolume)
 			
 			with(ball_game) {
 				node_send(buffer,"eventName","Loadout","Num",ball_player.num,"Slot",5,"Ability",-1, "PassiveIndex", global.selectedPassive.passiveIndex)

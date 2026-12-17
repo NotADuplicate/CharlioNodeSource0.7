@@ -1,6 +1,6 @@
 function scr_pick_loadout() {
-	var abilityList = [Abilities.shuriken, Abilities.frost, Abilities.axe, Abilities.blastOff, Abilities.bloodshot, Abilities.cleaver, Abilities.dash, Abilities.healBomb, Abilities.molotov, Abilities.block, Abilities.implosion];
-	ability1 = choose(Abilities.shuriken, Abilities.frost, Abilities.axe, Abilities.blastOff, Abilities.bloodshot, Abilities.cleaver, Abilities.dash, Abilities.healBomb, Abilities.molotov, Abilities.block, Abilities.implosion);
+	var abilityList = [Abilities.shuriken, Abilities.frost, Abilities.axe, Abilities.blastOff, Abilities.bloodshot, Abilities.cleaver, Abilities.dash, Abilities.healBomb, Abilities.molotov, Abilities.block, Abilities.implosion, Abilities.bump];
+	ability1 = choose(Abilities.shuriken, Abilities.frost, Abilities.axe, Abilities.blastOff, Abilities.bloodshot, Abilities.cleaver, Abilities.dash, Abilities.healBomb, Abilities.molotov, Abilities.block, Abilities.implosion, Abilities.bump);
 	var picks = [ability1];
 	gunPickLast = random(1) > 0.5;
 	if(!gunPickLast) { //pick gun first 
@@ -25,7 +25,7 @@ function scr_pick_level(current_loadout, guns = false){
 	show_debug_message("Picking level, current loadout:")
 	scr_print_loadout(current_loadout)
 	show_debug_message("End of Loadout")
-	abilityList = [Abilities.shuriken, Abilities.frost, Abilities.axe, Abilities.blastOff, Abilities.bloodshot, Abilities.cleaver, Abilities.dash, Abilities.healBomb, Abilities.molotov, Abilities.block, Abilities.implosion];
+	abilityList = [Abilities.shuriken, Abilities.frost, Abilities.axe, Abilities.blastOff, Abilities.bloodshot, Abilities.cleaver, Abilities.dash, Abilities.healBomb, Abilities.molotov, Abilities.block, Abilities.implosion, Abilities.bump];
 	passiveList = [Passives.abilityDamage, Passives.attackDamage, Passives.defense, Passives.resistance, Passives.ammoRegen]
 	var selectingFrom = passiveList;
 	if(ability3 == noone) { selectingFrom = array_concat(passiveList,abilityList); } //has open ability slots

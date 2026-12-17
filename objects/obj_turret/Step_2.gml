@@ -35,7 +35,7 @@ if(global.testMode) {
 if(target == instance_nearest(x,y,ball_player)) {
 	if(!firing) {
 		firing = true;
-		burnSound = audio_play_sound(snd_towerBurn, 1,false,1.3,0.35);
+		burnSound = audio_play_sound(snd_towerBurn, 1,false,1.3*global.sfxVolume,0.35);
 	}
 	if(audio_sound_get_track_position(burnSound) > 5.2) {
 		audio_sound_set_track_position(burnSound, 1);

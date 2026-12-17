@@ -106,6 +106,7 @@ function scr_ball_approach() {
     && point_distance(_ball.x, _ball.y, ballDislodgeX, ballDislodgeY) < 12
     && scr_ball_corner_contact()) return;
     ballDislodgeTime = 0;
+    ballDislodging = false;
     var _dx = _ball.x - pushPos.x;
     var _dy = _ball.y - pushPos.y;
     var _length = point_distance(0, 0, _dx, _dy);
@@ -248,21 +249,55 @@ function scr_ball_approach() {
 function scr_ball_corner_contact() {
     var _ball = instance_find(obj_bigBall, 0);
     if (state != "Push" || _ball.murderball > 0) return false;
+    if (ballDislodging && ballDislodgeTime > 0
+    && point_distance(_ball.x, _ball.y, ballDislodgeX, ballDislodgeY) < 12) {
+        // Keep the same inward drive point even after passing the ball's
+        // centre; recomputing from our new side would reverse the movement.
+        if (point_distance(x, y, ballDislodgeTargetX, ballDislodgeTargetY) < 2) {
+            path_end();
+            walkingAround = false;
+            return true;
+        }
+        if (scr_ball_approach_path(ballDislodgeTargetX, ballDislodgeTargetY, false, true)) {
+            walkingAround = false;
+            return true;
+        }
+    }
     var _away = point_direction(_ball.x, _ball.y, x, y);
-    var _contact = max(4, _ball.radius * 0.5);
     var _angles = [0, 30, -30, 60, -60, 90, -90, 135, -135, 180];
     for (var _i = 0; _i < array_length(_angles); _i++) {
         var _angle = _away + _angles[_i];
-        var _cx = _ball.x + lengthdir_x(_contact, _angle);
-        var _cy = _ball.y + lengthdir_y(_contact, _angle);
-        // Validate the reachable contact point, not a ray to the centre:
-        // a ball partly overlapping a corner can still expose a pushable face.
-        if (place_meeting(_cx, _cy, ball_wall)) continue;
-        var _at_contact = point_distance(x, y, _cx, _cy) < 2;
-        if (_at_contact || scr_ball_approach_path(_cx, _cy, false, true)) {
-            if (_at_contact) path_end();
+        var _end_x = _ball.x - lengthdir_x(_ball.radius + 16, _angle);
+        var _end_y = _ball.y - lengthdir_y(_ball.radius + 16, _angle);
+        var _length = point_distance(x, y, _end_x, _end_y);
+        var _dx = (_end_x - x) / max(1, _length);
+        var _dy = (_end_y - y) / max(1, _length);
+        var _cx = x;
+        var _cy = y;
+        // Walk THROUGH the ball as far into the corner as the player's mask
+        // permits. Stopping short of its centre only pins it into the walls.
+        for (var _distance = 4; _distance <= _length + 4; _distance += 4) {
+            var _nx = x + _dx * min(_distance, _length);
+            var _ny = y + _dy * min(_distance, _length);
+            if (_nx < 0 || _ny < 0 || _nx >= room_width || _ny >= room_height
+            || place_meeting(_nx, _ny, ball_wall) || !scr_ai_walk_segment(_cx, _cy, _nx, _ny)) break;
+            _cx = _nx;
+            _cy = _ny;
+        }
+        var _span_x = _cx - x;
+        var _span_y = _cy - y;
+        var _span2 = _span_x * _span_x + _span_y * _span_y;
+        var _t = 0;
+        if (_span2 > 0) _t = clamp(((_ball.x - x) * _span_x + (_ball.y - y) * _span_y) / _span2, 0, 1);
+        if (point_distance(x + _span_x * _t, y + _span_y * _t, _ball.x, _ball.y) > _ball.radius + 8) continue;
+        var _at_drive_point = point_distance(x, y, _cx, _cy) < 2;
+        if (_at_drive_point || scr_ball_approach_path(_cx, _cy, false, true)) {
+            if (_at_drive_point) path_end();
             targetX = _cx;
             targetY = _cy;
+            ballDislodgeTargetX = _cx;
+            ballDislodgeTargetY = _cy;
+            ballDislodging = true;
             walkingAround = false;
             ballStageGoal = noone;
             ballRecoveryGoal = noone;
@@ -289,6 +324,7 @@ function scr_ball_push_tick() {
     var _dt = min(0.1, delta_time / 1000000);
     if (state != "Push") {
         ballDislodgeTime = 0;
+        ballDislodging = false;
         ballBodyPushTime = 0;
         ballPushStallTime = 0;
         ballStageGoal = noone;
@@ -298,7 +334,11 @@ function scr_ball_push_tick() {
         ballApproachNoProgressTime = 0;
     } else {
         ballDislodgeTime = max(0, ballDislodgeTime - _dt);
-        if (point_distance(_ball.x, _ball.y, ballDislodgeX, ballDislodgeY) >= 12) ballDislodgeTime = 0;
+        if (ballDislodgeTime < 0.000001) ballDislodgeTime = 0;
+        if (point_distance(_ball.x, _ball.y, ballDislodgeX, ballDislodgeY) >= 12) {
+            ballDislodgeTime = 0;
+            ballDislodging = false;
+        }
         if (point_distance(x, y, ballApproachProgressX, ballApproachProgressY) >= 4) {
             ballApproachProgressX = x;
             ballApproachProgressY = y;
@@ -368,6 +408,16 @@ function scr_ai_skirmish_tower_tick() {
     }
     skirmishTowerWaitTime += max(0, delta_time / 1000000);
     if (skirmishTowerWaitTime + 0.000001 < 4) return false;
+    scr_ai_assign_ball_role();
+    // Give the new objective time to start, rather than immediately rolling
+    // another random Skirmish transition while the enemy remains nearby.
+    recentlySwithced = max(recentlySwithced, 80);
+    skirmishTowerWaitTime = 0;
+    skirmishTowerEnemy = noone;
+    return true;
+}
+
+function scr_ai_assign_ball_role() {
     var _pusher = noone;
     for (var _i = 0; _i < instance_number(obj_AI); _i++) {
         var _bot = instance_find(obj_AI, _i);
@@ -378,13 +428,26 @@ function scr_ai_skirmish_tower_tick() {
     }
     state = _pusher == noone ? "Push" : "Forward";
     global.aiPushing[team] = true;
-    // Give the new objective time to start, rather than immediately rolling
-    // another random Skirmish transition while the enemy remains nearby.
-    recentlySwithced = max(recentlySwithced, 80);
-    skirmishTowerWaitTime = 0;
-    skirmishTowerEnemy = noone;
     alarm[2] = 1;
-    return true;
+}
+
+function scr_ai_ready_to_push_ball() {
+    var _ball = instance_find(obj_bigBall, 0);
+    if (!instance_exists(_ball)) return false;
+    var _visible = collision_line(x, y, _ball.x, _ball.y, ball_wall, false, false) == noone;
+    if (point_distance(x, y, _ball.x, _ball.y) < 150
+    && (_visible || place_meeting(x, y, obj_bigBall))) return true;
+    if (!_visible) return false;
+    for (var _i = 0; _i < instance_number(obj_turret); _i++) {
+        var _tower = instance_find(obj_turret, _i);
+        if (_tower.hp < 3 || global.teamNum[_tower.num] == global.teamNum[num]) continue;
+        // Travel Ball's safe target is range+64 from the tower. If the ball
+        // is protected by that tower, claiming Push only inside 150px is
+        // impossible: travel avoidance prevents ever reaching that distance.
+        if (point_distance(_ball.x, _ball.y, _tower.x, _tower.y) < _tower.bigRange + 48
+        && point_distance(x, y, _tower.x, _tower.y) <= _tower.bigRange + 80) return true;
+    }
+    return false;
 }
 
 function scr_ball_push_tower() {

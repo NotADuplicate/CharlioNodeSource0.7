@@ -5,7 +5,7 @@ function scr_ball_sound(sound,xp,yp, offset = 0){
 	vol = point_distance(xp,yp,ball_cam.x,ball_cam.y)
 	if(vol < range) {
 		vol = 1-(vol/range)
-		snd = audio_play_sound(sound,1,false,vol,offset);
+		snd = audio_play_sound(sound,1,false,vol*global.sfxVolume,offset);
 		return snd;
 	}
 	return noone;

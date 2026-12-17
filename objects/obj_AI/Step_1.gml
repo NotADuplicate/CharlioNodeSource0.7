@@ -2,7 +2,7 @@
 var _previous_state = state;
 scr_ball_tower_escape();
 var _tower_objective_changed = scr_ai_skirmish_tower_tick();
-if(enemy != noone && state != "Escape Tower" && !_tower_objective_changed) {
+if((instance_exists(enemy) || state == "Travel Ball") && state != "Escape Tower" && !_tower_objective_changed) {
 switch(state) {
 	case "Travel": //travel to defend tower
 		if(enraged) {
@@ -41,27 +41,18 @@ switch(state) {
 		if(random(1) > 0.95 && abs(gunDir - pointDir) < 15) {
 			gunDir = random_range(0,360);
 		}
-		if(point_distance(x,y,enemy.x,enemy.y) < random_range(100,450) && collision_line(x,y,enemy.x,enemy.y, ball_wall, false, false) == noone) {
+		if(instance_exists(enemy) && point_distance(x,y,enemy.x,enemy.y) < random_range(100,450) && collision_line(x,y,enemy.x,enemy.y, ball_wall, false, false) == noone) {
 			//if near player
 			if(collision_line(x,y,enemy.x,enemy.y, obj_bigBall, false, false) != noone) {
-				if(global.aiPushing[team]) 
-					state = "Forward"
-				else {
-					state = "Push";
-					global.aiPushing[team] = true;
-				}
+				scr_ai_assign_ball_role();
 			} else {
 				state = "Skirmish";
 			}
 		}
-		else if(point_distance(x,y,obj_bigBall.x,obj_bigBall.y) < 150 && collision_line(x,y,obj_bigBall.x,obj_bigBall.y, ball_wall, false, false) == noone) {
-			//if near ball
-			if(global.aiPushing[team]) 
-				state = "Forward"
-			else {
-				state = "Push";
-				global.aiPushing[team] = true;
-			}
+		else if(scr_ai_ready_to_push_ball()) {
+			// Claim the objective before tower avoidance parks us outside the
+			// old 150px threshold, or when touching its exposed wall-side face.
+			scr_ai_assign_ball_role();
 		}
 	break;
 	case "Push":
@@ -89,7 +80,7 @@ switch(state) {
 		}
 		
 		if(scr_ball_approach_committed() || (point_distance(x,y,obj_bigBall.x,obj_bigBall.y) < 300 && collision_line(x,y,obj_bigBall.x,obj_bigBall.y, ball_wall, false, false) == noone)) {
-			
+			gunObj.ballShoot(self);
 		} else {
 			global.aiPushing[team] = false;
 			state = "Travel Ball";
@@ -226,7 +217,7 @@ switch(state) {
 	break;
 }
 
-if(hp < 100 && hp < enemy.hp/2 && point_distance(x,y,enemy.x,enemy.y) < 160 && !enraged) { //flee
+if(instance_exists(enemy) && hp < 100 && hp < enemy.hp/2 && point_distance(x,y,enemy.x,enemy.y) < 160 && !enraged) { //flee
 	state = "Flee";
 }
 }
